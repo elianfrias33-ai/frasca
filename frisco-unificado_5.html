@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frisco Snack & Grill | Bonao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     Paleta premium vino/carbón — inspirada en el estilo elegante
+     y moderno de restaurantes premium (tonos oscuros + burdeos),
+     NO una copia de la identidad visual de ningún restaurante real.
+     ============================================================ */
+  :root {
+    --fondo-principal: #121212;
+    --fondo-secundario: #1D1D1D;
+    --color-primario: #8B1E2D;
+    --color-hover: #A62339;
+    --texto-principal: #FFFFFF;
+    --texto-secundario: #CFCFCF;
+    --borde: rgba(255,255,255,0.08);
+    --fuente-titulos: 'Poppins', sans-serif;
+    --fuente-cuerpo: 'Nunito', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--fuente-cuerpo); color: var(--texto-secundario); background: var(--fondo-principal); line-height: 1.6; font-size: 15px; }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+  h1, h2, h3 { font-family: var(--fuente-titulos); font-weight: 700; color: var(--texto-principal); }
+  button { font-family: inherit; }
+
+  header { background: var(--fondo-secundario); text-align: center; padding: 20px 0 12px; border-bottom: 1px solid var(--borde); }
+  header .logo-texto { font-family: var(--fuente-titulos); font-weight: 800; font-size: 1.9rem; color: var(--color-primario); letter-spacing: 0.5px; }
+  nav { background: var(--fondo-secundario); }
+  nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; }
+  nav ul li a { display: block; padding: 15px 18px; color: var(--texto-principal); font-size: 13px; letter-spacing: 0.5px; font-weight: 600; }
+  nav ul li a:hover { color: var(--color-hover); }
+
+  .hero { position: relative; height: 70vh; min-height: 420px; overflow: hidden; background: var(--fondo-principal); }
+  .hero .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+  .hero-overlay-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: linear-gradient(180deg, rgba(0,0,0,0.3), rgba(0,0,0,0.8)); color: var(--texto-principal); padding: 0 20px; }
+  .hero-overlay-text h1 { font-size: 2.6rem; margin-bottom: 12px; }
+  .hero-overlay-text p { font-size: 17px; max-width: 480px; color: var(--texto-secundario); }
+  .hero-badges { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; justify-content: center; }
+  .hero-badges span { background: rgba(255,255,255,0.08); backdrop-filter: blur(4px); border: 1px solid var(--borde); padding: 6px 16px; border-radius: 20px; font-size: 13px; color: var(--texto-principal); }
+
+  .info-bar { background: var(--color-primario); color: #fff; text-align: center; padding: 14px; font-size: 14px; letter-spacing: 0.3px; }
+  .info-bar a { color: #fff; text-decoration: underline; }
+  .info-bar strong { font-weight: 700; }
+
+  .seccion { position: relative; display: flex; flex-wrap: wrap; align-items: center; padding: 65px 8%; gap: 30px; background: var(--fondo-secundario); }
+  .seccion.clara { background: var(--fondo-principal); }
+  .seccion.invertida { flex-direction: row-reverse; }
+  .seccion .texto, .seccion .imagen { flex: 1 1 320px; }
+  .seccion .imagen img { border-radius: 10px; }
+  .seccion h2 { color: var(--color-primario); margin-bottom: 15px; font-size: 2.1rem; }
+  .seccion p { margin-bottom: 20px; font-size: 15.5px; color: var(--texto-secundario); }
+
+  .btn { display: inline-block; background: var(--color-primario); color: #fff; padding: 13px 30px; border-radius: 30px; font-weight: 700; font-size: 14px; letter-spacing: 0.3px; transition: background 0.3s; }
+  .btn:hover { background: var(--color-hover); }
+  .btn-outline-dark { display: inline-block; border: 2px solid var(--texto-principal); color: var(--texto-principal); padding: 11px 28px; border-radius: 30px; font-weight: 700; font-size: 14px; transition: all 0.3s; }
+  .btn-outline-dark:hover { background: var(--color-primario); color: #fff; border-color: var(--color-primario); }
+
+  /* Platos destacados — NO es el menú completo, solo un adelanto */
+  .destacados { padding: 65px 8%; background: var(--fondo-principal); text-align: center; }
+  .destacados > span.eyebrow { display: block; color: var(--color-primario); font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 30px; }
+  .destacados h2 { color: var(--texto-principal); font-size: 2.1rem; margin: 8px 0 40px; }
+  .grid-destacados { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto 36px; }
+  .plato-card { background: var(--fondo-secundario); border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; text-align: left; transition: transform 0.3s; }
+  .plato-card:hover { transform: translateY(-5px); }
+  .plato-card img { height: 170px; object-fit: cover; width: 100%; }
+  .plato-card .info { padding: 16px 18px; }
+  .plato-card .info h3 { font-size: 1.05rem; color: var(--texto-principal); margin-bottom: 4px; }
+  .plato-card .info p { font-size: 13px; color: var(--texto-secundario); margin: 0; }
+
+  .titulo-seccion { text-align: center; padding: 55px 8% 10px; background: var(--fondo-principal); }
+  .titulo-seccion span.eyebrow { color: var(--color-primario); font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .titulo-seccion h2 { color: var(--texto-principal); font-size: 2.1rem; margin-top: 6px; }
+
+  .galeria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--fondo-secundario); padding: 0 0 4px; }
+  .galeria img { height: 220px; object-fit: cover; width: 100%; }
+
+  .carrusel { position: relative; height: 55vh; min-height: 320px; overflow: hidden; }
+  .carrusel .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; }
+  .carrusel .slide.activo { opacity: 1; }
+  .carrusel .slide img { width: 100%; height: 100%; object-fit: cover; }
+  .carrusel-dots { position: absolute; bottom: 18px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; z-index: 2; }
+  .carrusel-dots button { width: 10px; height: 10px; border-radius: 50%; border: none; background: rgba(255,255,255,0.4); cursor: pointer; }
+  .carrusel-dots button.activo { background: var(--texto-principal); }
+
+  .resenas { background: var(--fondo-principal); padding: 65px 8%; text-align: center; }
+  .resenas .eyebrow { color: var(--color-primario); font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .resenas h2 { color: var(--texto-principal); font-size: 2.1rem; margin: 8px 0 10px; }
+  .resenas .rating { color: var(--texto-secundario); margin-bottom: 35px; font-size: 14px; }
+  .resenas .rating strong { color: var(--color-primario); font-size: 1.2rem; }
+  .review-track { position: relative; max-width: 650px; margin: 0 auto; min-height: 150px; }
+  .review-card { display: none; background: var(--fondo-secundario); border: 1px solid var(--borde); padding: 26px; border-radius: 10px; }
+  .review-card.activo { display: block; }
+  .review-card .autor { font-weight: 700; margin-bottom: 8px; color: var(--texto-principal); }
+
+  footer { background: var(--fondo-secundario); color: var(--texto-secundario); padding: 50px 8% 20px; border-top: 1px solid var(--borde); }
+  .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 30px; }
+  footer h3 { color: var(--color-primario); margin-bottom: 12px; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  footer a:hover { color: var(--texto-principal); }
+  .footer-bottom { border-top: 1px solid var(--borde); padding-top: 15px; text-align: center; font-size: 12px; color: var(--texto-secundario); opacity: 0.7; }
+
+  .demo-badge { position: fixed; bottom: 16px; right: 16px; background: rgba(0,0,0,0.85); color: #fff; font-size: 12px; padding: 6px 12px; border-radius: 20px; z-index: 50; border: 1px solid var(--borde); }
+
+  /* ============================================================
+     UBICACIÓN — igual estructura que Location.jsx del proyecto
+     React: dos columnas (texto + botón / mapa embebido real).
+     ============================================================ */
+  .ubicacion { padding: 70px 8%; background: var(--fondo-principal); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch; }
+  .ubicacion-texto { display: flex; flex-direction: column; justify-content: center; }
+  .ubicacion-texto span.eyebrow { color: var(--color-primario); font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
+  .ubicacion-texto h2 { font-size: 2.1rem; margin-bottom: 24px; }
+  .ubicacion-direccion { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 30px; color: var(--texto-secundario); font-size: 15.5px; }
+  .ubicacion-direccion .icono { color: var(--color-primario); font-size: 1.2rem; flex-shrink: 0; }
+  .ubicacion-mapa { border-radius: 16px; overflow: hidden; border: 1px solid var(--borde); min-height: 320px; }
+  .ubicacion-mapa iframe { width: 100%; height: 100%; min-height: 320px; border: 0; filter: grayscale(0.3) contrast(0.9) invert(0.92) brightness(0.95); }
+
+  /* ============================================================
+     HORARIO — igual que Hours.jsx: una sola tarjeta centrada con
+     una línea de horario (no una tabla de 7 días).
+     ============================================================ */
+  .horario-wrap { padding: 60px 8%; background: var(--fondo-secundario); }
+  .horario-card { max-width: 560px; margin: 0 auto; background: var(--fondo-principal); border: 1px solid var(--borde); border-radius: 16px; padding: 42px; text-align: center; }
+  .horario-card .icono-reloj { font-size: 1.6rem; margin-bottom: 10px; }
+  .horario-card h2 { font-size: 1.4rem; margin-bottom: 20px; }
+  .horario-lista { text-align: left; max-width: 340px; margin: 0 auto; }
+  .horario-fila { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--borde); font-size: 14.5px; }
+  .horario-fila:last-child { border-bottom: none; }
+  .horario-fila .dia { color: var(--texto-principal); font-weight: 600; }
+  .horario-fila .hora { color: var(--color-primario); font-weight: 700; font-family: var(--fuente-cuerpo); }
+  .horario-nota { margin-top: 18px; font-size: 12px; color: var(--texto-secundario); opacity: 0.7; }
+
+  /* ============================================================
+     CONTACTO — misma estructura que Contact.jsx del proyecto React:
+     tarjetas de contacto a la izquierda, formulario a la derecha.
+     ============================================================ */
+  .contacto-wrap { padding: 70px 8%; background: var(--fondo-secundario); }
+  .contacto-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+  .contacto-izq span.eyebrow { color: var(--color-primario); font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .contacto-izq h2 { font-size: 2.2rem; margin: 10px 0 28px; }
+  .contacto-tarjeta { display: flex; align-items: center; gap: 16px; background: var(--fondo-principal); border: 1px solid var(--borde); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; transition: border-color 0.3s ease; }
+  .contacto-tarjeta:hover { border-color: rgba(139,30,45,0.5); }
+  .contacto-tarjeta .icono { color: var(--color-primario); font-size: 1.3rem; flex-shrink: 0; }
+  .contacto-tarjeta .label { font-size: 11px; color: var(--texto-secundario); text-transform: uppercase; letter-spacing: 0.5px; font-family: var(--fuente-titulos); }
+  .contacto-tarjeta .valor { font-weight: 700; color: var(--texto-principal); }
+
+  .contacto-form { background: var(--fondo-principal); border: 1px solid var(--borde); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+  .contacto-form label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--texto-secundario); margin-bottom: 8px; font-family: var(--fuente-titulos); }
+  .contacto-form input, .contacto-form textarea { width: 100%; background: var(--fondo-secundario); border: 1px solid var(--borde); border-radius: 8px; padding: 12px 14px; color: var(--texto-principal); font-family: var(--fuente-cuerpo); font-size: 14px; }
+  .contacto-form input:focus, .contacto-form textarea:focus { outline: none; border-color: var(--color-primario); }
+  .contacto-form textarea { resize: none; }
+  .contacto-form .btn-enviar { margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--color-primario); color: #fff; font-weight: 700; padding: 14px; border: none; border-radius: 6px; cursor: pointer; font-size: 14.5px; transition: background 0.3s ease, transform 0.15s ease; }
+  .contacto-form .btn-enviar:hover { background: var(--color-hover); }
+  .contacto-form .btn-enviar:active { transform: scale(0.97); }
+  .contacto-form .nota-envio { font-size: 12px; color: var(--texto-secundario); opacity: 0.7; text-align: center; }
+
+  @media (max-width: 768px) {
+    .contacto-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .ubicacion { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .galeria { grid-template-columns: repeat(2, 1fr); }
+    .seccion, .seccion.invertida { flex-direction: column; }
+    .seccion h2 { font-size: 1.7rem; }
+  }
+
+  /* ============================================================
+     ANIMACIONES — mismo espíritu que el proyecto React (Framer
+     Motion), pero en CSS/JS puro ya que este es un archivo estático.
+     ============================================================ */
+
+  header, nav {
+    animation: bajarAparecer 0.6s ease-out both;
+  }
+  nav.con-sombra { box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+  @keyframes bajarAparecer {
+    from { opacity: 0; transform: translateY(-14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-overlay-text h1 { opacity: 0; animation: subirAparecer 0.8s 0.15s ease-out forwards; }
+  .hero-overlay-text p { opacity: 0; animation: subirAparecer 0.8s 0.35s ease-out forwards; }
+  .hero-badges { opacity: 0; animation: subirAparecer 0.8s 0.55s ease-out forwards; }
+  @keyframes subirAparecer {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero .hero-img { animation: zoomSutil 18s ease-in-out infinite alternate; }
+  @keyframes zoomSutil {
+    from { transform: scale(1.03); }
+    to { transform: scale(1.12); }
+  }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.en-vista { opacity: 1; transform: translateY(0); }
+
+  .plato-card { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+  .plato-card:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 18px 34px rgba(0,0,0,0.5); }
+  .plato-card img { transition: transform 0.5s ease; }
+  .plato-card:hover img { transform: scale(1.08); }
+
+  .btn, .btn-outline-dark { transition: background 0.3s ease, transform 0.15s ease, box-shadow 0.3s ease; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(139,30,45,0.5); }
+  .btn:active, .btn-outline-dark:active { transform: scale(0.96); }
+
+  .galeria-item { position: relative; display: block; overflow: hidden; }
+  .galeria-item img { transition: transform 0.5s ease; }
+  .galeria-item:hover img { transform: scale(1.08); }
+  .galeria-item::after {
+    content: '🔍';
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    background: rgba(0,0,0,0);
+    opacity: 0;
+    transition: opacity 0.3s ease, background 0.3s ease;
+    pointer-events: none;
+  }
+  .galeria-item:hover::after { opacity: 1; background: rgba(0,0,0,0.5); }
+
+  .estrella-parcial { filter: grayscale(0.6) brightness(1.3); }
+  .rating .estrella {
+    display: inline-block;
+    opacity: 0;
+    transform: scale(0) rotate(-30deg);
+  }
+  .reveal.en-vista .rating .estrella {
+    animation: estrellaPop 0.4s ease-out forwards;
+  }
+  @keyframes estrellaPop {
+    0% { opacity: 0; transform: scale(0) rotate(-30deg); }
+    70% { transform: scale(1.2) rotate(5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+  }
+
+  .review-card { transition: opacity 0.5s ease, transform 0.5s ease; }
+
+  /* ============================================================
+     VISTA "MENÚ COMPLETO" — se muestra/oculta con JavaScript en
+     esta misma página (no navega a otro archivo). Prefijo "vm-"
+     en las clases para no chocar con el resto del sitio.
+     ============================================================ */
+  #vistaMenu { display: none; background: var(--fondo-principal); min-height: 100vh; }
+
+  .vm-header { background: var(--fondo-secundario); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 60; border-bottom: 1px solid var(--borde); box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+  .vm-logo { font-family: var(--fuente-titulos); font-weight: 800; font-size: 1.3rem; color: var(--color-primario); }
+  .vm-volver { font-size: 13px; font-weight: 700; color: var(--texto-principal); display: flex; align-items: center; gap: 6px; cursor: pointer; background: none; border: none; }
+
+  .vm-titulo { text-align: center; padding: 40px 8% 10px; }
+  .vm-titulo span.eyebrow { color: var(--color-primario); font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .vm-titulo h1 { font-size: 2rem; color: var(--texto-principal); margin-top: 6px; font-family: var(--fuente-titulos); }
+
+  .vm-tabs-wrap { position: sticky; top: 65px; z-index: 55; background: var(--fondo-principal); padding: 14px 0 16px; border-bottom: 1px solid var(--borde); }
+  .vm-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 0 8%; scrollbar-width: none; }
+  .vm-tabs::-webkit-scrollbar { display: none; }
+  .vm-tab-btn { flex-shrink: 0; white-space: nowrap; font-size: 13.5px; font-weight: 700; padding: 9px 18px; border-radius: 30px; border: 1.5px solid var(--borde); background: var(--fondo-secundario); color: var(--texto-secundario); cursor: pointer; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+  .vm-tab-btn.activo { background: var(--color-primario); border-color: var(--color-primario); color: #fff; }
+
+  .vm-productos-wrap { padding: 30px 8% 70px; min-height: 50vh; }
+  .vm-productos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px; opacity: 0; transform: translateY(14px); transition: opacity 0.35s ease, transform 0.35s ease; }
+  .vm-productos-grid.mostrar { opacity: 1; transform: translateY(0); }
+  .vm-vacio { text-align: center; padding: 60px 20px; color: var(--texto-secundario); }
+
+  .vm-producto-card { background: var(--fondo-secundario); border: 1px solid var(--borde); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.3); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .vm-producto-card:hover { transform: translateY(-6px); box-shadow: 0 18px 34px rgba(0,0,0,0.5); }
+  .vm-img-wrap { overflow: hidden; height: 190px; }
+  .vm-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .vm-producto-card:hover .vm-img-wrap img { transform: scale(1.08); }
+  .vm-producto-info { padding: 18px 20px; }
+  .vm-producto-info h3 { font-size: 1.05rem; color: var(--texto-principal); margin-bottom: 5px; font-family: var(--fuente-titulos); }
+  .vm-producto-info p { font-size: 13px; color: var(--texto-secundario); margin-bottom: 10px; min-height: 34px; }
+  .vm-precio { font-weight: 800; color: var(--color-primario); font-size: 1.05rem; margin-bottom: 12px; }
+
+  .vm-acciones { display: flex; align-items: center; gap: 8px; }
+  .vm-qty { display: flex; align-items: center; gap: 0; background: var(--fondo-principal); border: 1px solid var(--borde); border-radius: 20px; }
+  .vm-qty button { width: 30px; height: 30px; border: none; background: none; color: var(--texto-principal); font-size: 1rem; cursor: pointer; border-radius: 50%; }
+  .vm-qty button:hover { background: rgba(255,255,255,0.08); }
+  .vm-qty span { font-weight: 700; width: 22px; text-align: center; font-size: 14px; color: var(--texto-principal); }
+  .vm-btn-agregar { flex: 1; background: var(--color-primario); color: #fff; border: none; border-radius: 20px; padding: 9px 0; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: background 0.25s, transform 0.15s; }
+  .vm-btn-agregar:hover { background: var(--color-hover); }
+  .vm-btn-agregar:active { transform: scale(0.95); }
+  .vm-btn-agregar.agregado { background: #3fa34d; }
+
+  /* Carrito flotante — visible en cualquier vista (inicio o menú) */
+  .fab-cart { position: fixed; bottom: 26px; right: 26px; z-index: 80; width: 58px; height: 58px; border-radius: 50%; background: var(--color-primario); display: none; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(139,30,45,0.55); cursor: pointer; border: none; color: #fff; font-size: 1.4rem; }
+  .fab-cart.show { display: flex; }
+  .fab-cart-badge { position: absolute; top: -4px; right: -4px; background: var(--fondo-principal); color: #fff; font-size: 0.7rem; font-weight: 800; width: 23px; height: 23px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--texto-principal); }
+
+  #cartOverlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 190; display: none; }
+  #cartOverlay.show { display: block; }
+  #cartDrawer { position: fixed; top: 0; right: 0; height: 100%; width: 100%; max-width: 420px; background: var(--fondo-secundario); z-index: 200; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.35s ease; border-left: 1px solid var(--borde); }
+  #cartDrawer.show { transform: translateX(0); }
+  .cart-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--borde); }
+  .cart-header h2 { font-size: 1.2rem; color: var(--texto-principal); font-family: var(--fuente-titulos); }
+  .cart-close { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--texto-secundario); }
+  .cart-body { flex: 1; overflow-y: auto; padding: 16px 24px; }
+  .cart-empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--texto-secundario); gap: 10px; }
+  .cart-item { display: flex; gap: 12px; align-items: center; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--borde); }
+  .cart-item img { width: 62px; height: 62px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+  .cart-item-info { flex: 1; min-width: 0; }
+  .cart-item-info h3 { font-size: 0.9rem; color: var(--texto-principal); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--fuente-titulos); }
+  .cart-item-info .price { color: var(--color-primario); font-weight: 700; font-size: 0.8rem; margin: 3px 0 8px; }
+  .cart-item-remove { color: var(--texto-secundario); background: none; border: none; font-size: 1.1rem; cursor: pointer; flex-shrink: 0; }
+  .cart-item-remove:hover { color: var(--color-hover); }
+  .cart-footer { padding: 20px 24px; border-top: 1px solid var(--borde); }
+  .cart-total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .cart-total-row span:first-child { color: var(--texto-secundario); font-size: 0.9rem; }
+  .cart-total-row span:last-child { font-family: var(--fuente-titulos); font-weight: 800; font-size: 1.5rem; color: var(--color-primario); }
+  .btn-whatsapp-order { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; background: #25D366; color: #fff; font-weight: 700; border: none; border-radius: 10px; padding: 14px; cursor: pointer; font-size: 0.95rem; }
+  .btn-whatsapp-order:hover { background: #1fb958; }
+
+  @media (max-width: 640px) {
+    .vm-productos-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .vm-producto-info p { display: none; }
+  }
+
+  /* ============================================================
+     PANTALLA DE INTRODUCCIÓN — original, pensada específicamente
+     para este proyecto (no es una copia de ninguna otra intro).
+     Cubre todo el sitio hasta que el usuario elige entrar.
+     ============================================================ */
+  #introScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #introScreen.oculta { display: none; }
+
+  /* Humo/partículas muy sutiles: 3 manchas grandes y difusas que
+     se mueven muy lento, en tonos vino apenas perceptibles */
+  .intro-humo {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.16;
+    pointer-events: none;
+  }
+  .intro-humo-1 { width: 55vw; height: 55vw; background: radial-gradient(circle, var(--color-primario), transparent 70%); top: -10%; left: -15%; animation: humoFlotar1 26s ease-in-out infinite alternate; }
+  .intro-humo-2 { width: 45vw; height: 45vw; background: radial-gradient(circle, #ffffff, transparent 70%); bottom: -15%; right: -10%; opacity: 0.05; animation: humoFlotar2 32s ease-in-out infinite alternate; }
+  .intro-humo-3 { width: 38vw; height: 38vw; background: radial-gradient(circle, var(--color-hover), transparent 70%); top: 35%; left: 55%; animation: humoFlotar3 22s ease-in-out infinite alternate; }
+  @keyframes humoFlotar1 { from { transform: translate(0,0) scale(1); } to { transform: translate(6%, 4%) scale(1.12); } }
+  @keyframes humoFlotar2 { from { transform: translate(0,0) scale(1); } to { transform: translate(-5%, -6%) scale(1.08); } }
+  @keyframes humoFlotar3 { from { transform: translate(0,0) scale(1); } to { transform: translate(-4%, 5%) scale(1.15); } }
+
+  /* Palabra gigante "FRISCO" — elemento de diseño de fondo, no un
+     título literal: muy grande, apenas visible, con brillo sutil */
+  .intro-palabra {
+    position: absolute;
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: clamp(4.5rem, 22vw, 15rem);
+    letter-spacing: 0.02em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.14);
+    white-space: nowrap;
+    user-select: none;
+    opacity: 0;
+    animation: introPalabraEntrada 2.6s 0.2s cubic-bezier(0.16,1,0.3,1) forwards, introBrilloSutil 5s 3s ease-in-out infinite alternate;
+  }
+  @keyframes introPalabraEntrada {
+    0% { opacity: 0; transform: scale(1.15); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes introBrilloSutil {
+    from { -webkit-text-stroke-color: rgba(255,255,255,0.14); }
+    to { -webkit-text-stroke-color: rgba(255,255,255,0.28); }
+  }
+
+  /* Contenido central: Bienvenido + subtítulo + botón */
+  .intro-contenido {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 24px;
+  }
+  .intro-bienvenido {
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    color: var(--texto-principal);
+    opacity: 0;
+    letter-spacing: 0.04em;
+    animation: introSubirAparecer 1s 1.1s ease-out forwards;
+  }
+  .intro-subtitulo {
+    color: var(--texto-secundario);
+    font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+    margin-top: 12px;
+    opacity: 0;
+    animation: introSubirAparecer 1s 1.4s ease-out forwards;
+  }
+  @keyframes introSubirAparecer {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .intro-btn {
+    position: relative;
+    margin-top: 42px;
+    padding: 16px 44px;
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    color: var(--texto-principal);
+    font-family: var(--fuente-titulos);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-radius: 40px;
+    cursor: pointer;
+    opacity: 0;
+    animation: introSubirAparecer 1s 1.7s ease-out forwards;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.2s ease, background 0.4s ease;
+  }
+  .intro-btn:hover {
+    border-color: var(--color-hover);
+    background: rgba(139,30,45,0.12);
+    box-shadow: 0 0 26px rgba(166,35,57,0.45);
+    transform: translateY(-2px);
+  }
+  .intro-btn:active { transform: scale(0.95); }
+
+  /* Transición de salida — se activa agregando la clase "saliendo" */
+  #introScreen.saliendo .intro-palabra { transition: opacity 0.9s ease, transform 0.9s ease; opacity: 0 !important; transform: scale(0.94) !important; animation: none; }
+  #introScreen.saliendo .intro-contenido { transition: opacity 0.6s ease; opacity: 0; }
+  #introScreen.saliendo .intro-humo { transition: transform 1.1s ease, opacity 1.1s ease; transform: scale(1.25); opacity: 0.05; }
+  .intro-flash {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    z-index: 3;
+    transition: opacity 0.8s ease 0.35s;
+    pointer-events: none;
+  }
+  #introScreen.saliendo .intro-flash { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     PANTALLA DE INTRODUCCIÓN — cubre todo el sitio hasta que el
+     usuario pulsa "Tocar para entrar". Solo se muestra la primera
+     vez en la sesión del navegador (ver JS: sessionStorage).
+     ============================================================ -->
+<div id="introScreen">
+  <div class="intro-humo intro-humo-1"></div>
+  <div class="intro-humo intro-humo-2"></div>
+  <div class="intro-humo intro-humo-3"></div>
+  <div class="intro-palabra">FRISCO</div>
+  <div class="intro-contenido">
+    <div class="intro-bienvenido">Bienvenido</div>
+    <div class="intro-subtitulo">Descubre una experiencia gastronómica única.</div>
+    <button class="intro-btn" onclick="entrarAlSitio()">Tocar para entrar</button>
+  </div>
+  <div class="intro-flash"></div>
+</div>
+
+<div id="vistaInicio">
+<header>
+  <!-- No se usa el logo real de Frisco (protegido) — nombre en texto -->
+  <div class="logo-texto">FRISCO <span style="font-weight:400; color:var(--texto-secundario);">Snack &amp; Grill</span></div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#historia">Nosotros</a></li>
+    <li><a href="#destacados">Menú</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="inicio">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1600&auto=format&fit=crop" alt="Bacon Cheeseburger">
+  <div class="hero-overlay-text">
+    <h1>Frisco Snack & Grill</h1>
+    <p>Hamburguesas, empanadas y buena parrilla — el punto de encuentro tranquilo y familiar de Bonao.</p>
+    <div class="hero-badges">
+      <span>⭐ 4.3 · 291 reseñas</span>
+      <span>🍔 Dine-in · Para llevar · Delivery</span>
+    </div>
+  </div>
+</section>
+
+<!-- Datos reales de la ficha de Google Maps -->
+<div class="info-bar">
+  📍 San Fco. de Macorís, Bonao 42000 &nbsp;·&nbsp; <strong>(809) 525-5300</strong> &nbsp;·&nbsp; Abierto hasta las 11:00 PM
+</div>
+
+<section class="seccion clara reveal" id="historia">
+  <div class="texto" style="flex: 1 1 100%; text-align: center; max-width: 720px; margin: 0 auto;">
+    <h2>Un lugar tranquilo para comer bien</h2>
+    <p>
+      En Frisco creemos que la comida rápida también puede disfrutarse con calma. Por eso
+      cuidamos cada hamburguesa, cada empanada y cada plato de la parrilla como si fuera para
+      nuestra propia familia — en un ambiente relajado, ideal para ir solo, en pareja, o con
+      todos los tuyos.
+      <!-- ⚠️ Nota honesta: no encontré la historia real de fundación de Frisco en ninguna
+           fuente pública, así que este texto refleja el tono que describen sus reseñas
+           reales de Google ("lugar calmado y familiar"). Reemplázalo si el dueño te
+           cuenta la historia real. -->
+    </p>
+  </div>
+</section>
+
+<!-- 
+  Antes esta sección enlazaba a la hoja de menú ESCANEADA del sitio real
+  de Frisco (frisco.com.do) — esa imagen es contenido protegido de ellos,
+  así que en vez de reproducirla o enlazarla como la fuente principal, se
+  amplió esta sección con fotos libres de derecho (Unsplash, verificadas)
+  representando cada categoría real que sabemos que tienen, según su
+  propia ficha de Google Maps (Bacon Cheeseburger, Sushi) y lo que
+  mencionan reseñas reales de clientes (empanadas, quipes de cangrejo,
+  wraps, parrilla, pizza, alitas). No es una copia de su menú real — son
+  fotos ilustrativas por categoría, ya que no tengo forma de leer el
+  texto de su hoja de menú escaneada (es una imagen, no texto).
+-->
+<section class="destacados reveal" id="destacados">
+  <span class="eyebrow">Nuestras Especialidades</span>
+  <div class="grid-destacados">
+    <div class="plato-card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=500&auto=format&fit=crop" alt="Bacon Cheeseburger"></div>
+      <div class="info">
+        <h3>Bacon Cheeseburger</h3>
+        <p>El favorito de la casa, según su propia ficha de Google.</p>
+      </div>
+    </div>
+    <div class="plato-card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?q=80&w=500&auto=format&fit=crop" alt="Sushi"></div>
+      <div class="info">
+        <h3>Sushi</h3>
+        <p>Sí — también preparan sushi, además de la parrilla.</p>
+      </div>
+    </div>
+    <div class="plato-card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1719957770167-bb66133ba808?q=80&w=500&auto=format&fit=crop" alt="Empanadas"></div>
+      <div class="info">
+        <h3>Empanadas</h3>
+        <p>Las mencionan una y otra vez en las reseñas de clientes.</p>
+      </div>
+    </div>
+    <div class="plato-card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1711488735428-27c6757beb5c?q=80&w=500&auto=format&fit=crop" alt="Wraps"></div>
+      <div class="info">
+        <h3>Wraps</h3>
+        <p>Otra recomendación frecuente de clientes habituales.</p>
+      </div>
+    </div>
+    <div class="plato-card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1597715469889-dd75fe4a1765?q=80&w=500&auto=format&fit=crop" alt="Pizza"></div>
+      <div class="info">
+        <h3>Pizza</h3>
+        <p>Parte de su oferta de comida rápida en Bonao.</p>
+      </div>
+    </div>
+    <div class="plato-card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?q=80&w=500&auto=format&fit=crop" alt="Alitas de pollo"></div>
+      <div class="info">
+        <h3>Alitas de pollo</h3>
+        <p>Ideal para compartir en grupo.</p>
+      </div>
+    </div>
+    <div class="plato-card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1601356616077-695728ae17cb?q=80&w=500&auto=format&fit=crop" alt="Parrilla"></div>
+      <div class="info">
+        <h3>Parrilla</h3>
+        <p>Las reseñas mencionan buenas barbacoas.</p>
+      </div>
+    </div>
+    <div class="plato-card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1626627702449-e4aaf40372f9?q=80&w=500&auto=format&fit=crop" alt="Quipes de cangrejo"></div>
+      <div class="info">
+        <h3>Quipes de cangrejo</h3>
+        <p>Uno de los platos más elogiados en reseñas recientes.</p>
+      </div>
+    </div>
+  </div>
+  <button onclick="mostrarMenuCompleto()" class="btn" style="border:none; cursor:pointer;">Ver Menú Completo</button>
+</section>
+
+<div class="titulo-seccion reveal">
+  <span class="eyebrow">Galería</span>
+  <h2>Un vistazo a Frisco</h2>
+</div>
+<section class="galeria reveal" id="galeria">
+  <div class="galeria-item"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=600&auto=format&fit=crop" alt="Hamburguesa clásica"></div>
+  <div class="galeria-item"><img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?q=80&w=600&auto=format&fit=crop" alt="Alitas de pollo"></div>
+  <div class="galeria-item"><img src="https://images.unsplash.com/photo-1597715469889-dd75fe4a1765?q=80&w=600&auto=format&fit=crop" alt="Pizza"></div>
+  <div class="galeria-item"><img src="https://images.unsplash.com/photo-1719957770167-bb66133ba808?q=80&w=600&auto=format&fit=crop" alt="Quesadilla"></div>
+  <div class="galeria-item"><img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?q=80&w=600&auto=format&fit=crop" alt="Sushi"></div>
+  <div class="galeria-item"><img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?q=80&w=600&auto=format&fit=crop" alt="Camarones"></div>
+  <div class="galeria-item"><img src="https://images.unsplash.com/photo-1556855810-ac404aa91e85?q=80&w=600&auto=format&fit=crop" alt="Margarita"></div>
+  <div class="galeria-item"><img src="https://images.unsplash.com/photo-1642588362129-03eeb0ba63e2?q=80&w=600&auto=format&fit=crop" alt="Cheesecake"></div>
+</section>
+
+<section class="carrusel reveal" id="ambiente">
+  <div class="slide activo"><img src="https://images.unsplash.com/photo-1771532447024-ee348a315f41?q=80&w=1400&auto=format&fit=crop" alt="Ambiente tranquilo"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1744561249162-c597c1670032?q=80&w=1400&auto=format&fit=crop" alt="Ambiente familiar"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1758243488328-148e39e5e6b1?q=80&w=1400&auto=format&fit=crop" alt="Ambiente relajado"></div>
+  <div class="carrusel-dots"></div>
+</section>
+
+<!-- 
+  Estas 3 reseñas son un PARAFRASEO del sentimiento general de reseñas
+  reales de Google (no copias textuales, por derechos de autor).
+-->
+<section class="resenas reveal" id="resenas">
+  <span class="eyebrow">Google Reviews</span>
+  <h2>Lo que dicen los clientes</h2>
+  <div class="rating">
+    <span class="estrella" style="animation-delay:0.05s">⭐</span><span class="estrella" style="animation-delay:0.15s">⭐</span><span class="estrella" style="animation-delay:0.25s">⭐</span><span class="estrella" style="animation-delay:0.35s">⭐</span><span class="estrella estrella-parcial" style="animation-delay:0.45s">⭐</span>
+    <br><strong>4.3</strong> / 5 · basado en 291 reseñas reales
+  </div>
+  <div class="review-track">
+    <div class="review-card activo">
+      <div class="autor">Cliente de Google (parafraseado)</div>
+      <p>Describe la comida como rica y el ambiente como calmado y tranquilo — ideal para ir en familia o en pareja.</p>
+    </div>
+    <div class="review-card">
+      <div class="autor">Cliente de Google (parafraseado)</div>
+      <p>Menciona que es su primera opción para cenar fuera, recomendando especialmente las hamburguesas y los wraps.</p>
+    </div>
+    <div class="review-card">
+      <div class="autor">Cliente de Google (parafraseado)</div>
+      <p>Destaca las empanadas y los quipes de cangrejo como platos que sigue pidiendo una y otra vez.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     UBICACIÓN — misma estructura que Location.jsx del proyecto
+     React: texto + botón "Cómo llegar" a la izquierda, mapa real
+     de Google Maps embebido a la derecha (sin necesidad de API key).
+     ============================================================ -->
+<section class="ubicacion reveal" id="ubicacion">
+  <div class="ubicacion-texto">
+    <span class="eyebrow">Ubicación</span>
+    <h2>Te esperamos en Bonao.</h2>
+    <div class="ubicacion-direccion">
+      <span class="icono">📍</span>
+      <span>Calle San Francisco de Macorís, Bonao 42000, República Dominicana</span>
+    </div>
+    <a href="https://www.google.com/maps/search/?api=1&query=Frisco+Snack+%26+Grill+Bonao" target="_blank" rel="noreferrer" class="btn" style="width: fit-content; display: inline-flex; align-items: center; gap: 8px;">
+      🧭 Cómo llegar
+    </a>
+  </div>
+  <div class="ubicacion-mapa">
+    <iframe title="Ubicación de Frisco en Bonao" src="https://www.google.com/maps?q=Frisco+Snack+%26+Grill+Bonao&output=embed" loading="lazy"></iframe>
+  </div>
+</section>
+
+<!-- ============================================================
+     HORARIO — tabla día por día, tal como pediste. ⚠️ Nota honesta:
+     de Google Maps solo confirmamos que cierran a las 11:00 PM —
+     no hay evidencia de que el horario varíe entre días, así que se
+     repite el mismo horario en los 7 días. La hora de apertura NO
+     está confirmada; verificar con el negocio antes de publicar.
+     ============================================================ -->
+<div class="horario-wrap reveal">
+  <div class="horario-card">
+    <div class="icono-reloj">🕐</div>
+    <h2>Horario de atención</h2>
+    <div class="horario-lista">
+      <div class="horario-fila"><span class="dia">Lunes</span><span class="hora">11:00 AM – 11:00 PM</span></div>
+      <div class="horario-fila"><span class="dia">Martes</span><span class="hora">11:00 AM – 11:00 PM</span></div>
+      <div class="horario-fila"><span class="dia">Miércoles</span><span class="hora">11:00 AM – 11:00 PM</span></div>
+      <div class="horario-fila"><span class="dia">Jueves</span><span class="hora">11:00 AM – 11:00 PM</span></div>
+      <div class="horario-fila"><span class="dia">Viernes</span><span class="hora">11:00 AM – 11:00 PM</span></div>
+      <div class="horario-fila"><span class="dia">Sábado</span><span class="hora">11:00 AM – 11:00 PM</span></div>
+      <div class="horario-fila"><span class="dia">Domingo</span><span class="hora">11:00 AM – 11:00 PM</span></div>
+    </div>
+    <p class="horario-nota">Hora de apertura estimada — solo el cierre (11:00 PM) está confirmado en Google Maps.</p>
+  </div>
+</div>
+
+<!-- ============================================================
+     CONTACTO — misma estructura que Contact.jsx del proyecto React
+     (tarjetas + formulario). El formulario arma el mensaje y lo
+     abre en WhatsApp (no hay backend en este archivo estático).
+     ⚠️ Instagram real verificado: @friscord (19K seguidores) — es
+     la cuenta oficial de Frisco (incluye Restaurante y Snack & Grill).
+     ============================================================ -->
+<div class="contacto-wrap reveal" id="contacto">
+  <div class="contacto-grid">
+    <div class="contacto-izq">
+      <span class="eyebrow">Contacto</span>
+      <h2>Hablemos.</h2>
+
+      <a href="tel:+18095255300" class="contacto-tarjeta">
+        <span class="icono">📞</span>
+        <div>
+          <div class="label">Teléfono</div>
+          <div class="valor">(809) 525-5300</div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/18095255300" target="_blank" rel="noreferrer" class="contacto-tarjeta">
+        <span class="icono">💬</span>
+        <div>
+          <div class="label">WhatsApp</div>
+          <div class="valor">Escríbenos directo</div>
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/friscord/" target="_blank" rel="noreferrer" class="contacto-tarjeta">
+        <span class="icono">📷</span>
+        <div>
+          <div class="label">Instagram</div>
+          <div class="valor">Síguenos</div>
+        </div>
+      </a>
+    </div>
+
+    <form class="contacto-form" id="formContacto">
+      <div>
+        <label for="ctNombre">Nombre</label>
+        <input type="text" id="ctNombre" placeholder="Tu nombre">
+      </div>
+      <div>
+        <label for="ctTelefono">Teléfono</label>
+        <input type="tel" id="ctTelefono" placeholder="809-000-0000">
+      </div>
+      <div>
+        <label for="ctMensaje">Mensaje</label>
+        <textarea id="ctMensaje" rows="4" placeholder="Cuéntanos qué necesitas"></textarea>
+      </div>
+      <button type="submit" class="btn-enviar">📩 Enviar por WhatsApp</button>
+      <p class="nota-envio">Al enviar, se abrirá WhatsApp con tu mensaje listo para mandar.</p>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom">
+    &copy; 2026 Frisco Snack & Grill. Todos los derechos reservados.
+  </div>
+</footer>
+
+</div><!-- /vistaInicio -->
+
+<!-- ============================================================
+     VISTA "MENÚ COMPLETO" — vive en el mismo archivo, oculta hasta
+     que el usuario hace clic en "Ver Menú Completo". Nunca navega
+     a otra página ni recarga.
+     ============================================================ -->
+<div id="vistaMenu">
+  <div class="vm-header">
+    <button class="vm-volver" onclick="mostrarInicio()">← Volver al inicio</button>
+    <div class="vm-logo">FRISCO</div>
+    <div style="width:100px;"></div>
+  </div>
+
+  <div class="vm-titulo">
+    <span class="eyebrow">Menú Digital</span>
+    <h1>Nuestro Menú Completo</h1>
+  </div>
+
+  <div class="vm-tabs-wrap">
+    <div class="vm-tabs" id="vmTabs"></div>
+  </div>
+
+  <div class="vm-productos-wrap">
+    <div class="vm-productos-grid" id="vmGrid"></div>
+  </div>
+</div><!-- /vistaMenu -->
+
+<!-- Carrito flotante — visible en cualquier vista -->
+<button class="fab-cart" id="fabCart" onclick="abrirCarrito()">
+  🛒<span class="fab-cart-badge" id="cartBadge">0</span>
+</button>
+<div id="cartOverlay" onclick="cerrarCarrito()"></div>
+<aside id="cartDrawer">
+  <div class="cart-header">
+    <h2>🛒 Tu pedido</h2>
+    <button class="cart-close" onclick="cerrarCarrito()">×</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">🛒<p>Todavía no has agregado ningún plato.</p></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total-row"><span>Total aproximado</span><span id="cartTotal">RD$0</span></div>
+    <button class="btn-whatsapp-order" onclick="enviarPedidoWhatsapp()">📩 Enviar pedido por WhatsApp</button>
+  </div>
+</aside>
+
+<div class="demo-badge">Diseño demo — no oficial</div>
+
+<script>
+  // ============================================================
+  // PANTALLA DE INTRODUCCIÓN — se muestra solo una vez por sesión
+  // del navegador. sessionStorage (a diferencia de localStorage)
+  // se borra solo cuando se cierra la pestaña/navegador, que es
+  // exactamente el comportamiento pedido: si el usuario recarga la
+  // página, NO debe volver a verla, pero si cierra y abre el sitio
+  // de nuevo más tarde, sí.
+  // ============================================================
+  const introEl = document.getElementById('introScreen');
+
+  if (sessionStorage.getItem('frisco_intro_vista')) {
+    introEl.classList.add('oculta');
+  }
+
+  function entrarAlSitio() {
+    introEl.classList.add('saliendo');
+    sessionStorage.setItem('frisco_intro_vista', '1');
+    // Espera a que termine la transición de salida (fundido a negro)
+    // antes de ocultar la capa por completo y revelar el Hero.
+    setTimeout(() => {
+      introEl.classList.add('oculta');
+    }, 1150);
+  }
+
+  const slides = document.querySelectorAll('.carrusel .slide');
+  const dotsContainer = document.querySelector('.carrusel-dots');
+  let indiceActual = 0;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    if (i === 0) dot.classList.add('activo');
+    dot.addEventListener('click', () => irASlide(i));
+    dotsContainer.appendChild(dot);
+  });
+  const dots = dotsContainer.querySelectorAll('button');
+
+  function irASlide(i) {
+    slides[indiceActual].classList.remove('activo');
+    dots[indiceActual].classList.remove('activo');
+    indiceActual = i;
+    slides[indiceActual].classList.add('activo');
+    dots[indiceActual].classList.add('activo');
+  }
+  setInterval(() => irASlide((indiceActual + 1) % slides.length), 5000);
+
+  const reviews = document.querySelectorAll('.review-card');
+  let reviewIndex = 0;
+  setInterval(() => {
+    reviews[reviewIndex].classList.remove('activo');
+    reviewIndex = (reviewIndex + 1) % reviews.length;
+    reviews[reviewIndex].classList.add('activo');
+  }, 6000);
+
+  // ============================================================
+  // Scroll reveal: cada sección con clase "reveal" aparece con
+  // fade + slide SOLO la primera vez que entra en pantalla (una vez
+  // que ya apareció, se deja de observar — no se repite, para no
+  // afectar el rendimiento al hacer scroll hacia arriba y abajo).
+  // ============================================================
+  const observadorReveal = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('en-vista');
+        observadorReveal.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el) => observadorReveal.observe(el));
+
+  // Nav: agrega sombra al hacer scroll (igual que en el proyecto React)
+  const navEl = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    navEl.classList.toggle('con-sombra', window.scrollY > 40);
+  });
+
+  // ============================================================
+  // VISTA "MENÚ COMPLETO" + CARRITO — todo vive en este mismo
+  // archivo. mostrarMenuCompleto()/mostrarInicio() solo cambian
+  // qué <div> está visible, sin navegar a otra página.
+  // ============================================================
+  function mostrarMenuCompleto() {
+    document.getElementById('vistaInicio').style.display = 'none';
+    document.getElementById('vistaMenu').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+  function mostrarInicio() {
+    document.getElementById('vistaMenu').style.display = 'none';
+    document.getElementById('vistaInicio').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+
+  const U = (id, w) => `https://images.unsplash.com/photo-${id}?q=80&w=${w}&auto=format&fit=crop`;
+
+  const CATEGORIAS_MENU = [
+    'Entradas', 'Para Compartir', 'Ensaladas', 'Caldos', 'Sushi', 'Mexicano',
+    'Hamburguesas', 'Parrilla', 'Risottos', 'Pastas', 'Mariscos',
+    'Platos Fuertes', 'Mofongos', 'Postres', 'Bebidas'
+  ];
+
+  const PRODUCTOS_MENU = [
+    { id: 'p1', nombre: 'Bocaditos de Entrada', desc: 'Selección de aperitivos ligeros para abrir el apetito.', precio: 320, categoria: 'Entradas', img: U('1626627702449-e4aaf40372f9', 600) },
+    { id: 'p2', nombre: 'Nachos Supreme', desc: 'Totopos crujientes con queso derretido y toppings.', precio: 350, categoria: 'Para Compartir', img: U('1775708856908-aafcf9baa5d0', 600) },
+    { id: 'p3', nombre: 'Alitas BBQ', desc: 'Alitas bañadas en salsa BBQ, ideales para compartir.', precio: 420, categoria: 'Para Compartir', img: U('1567620832903-9fc6debc209f', 600) },
+    { id: 'p4', nombre: 'Ensalada Fresca de la Casa', desc: 'Vegetales frescos de temporada con aderezo especial.', precio: 280, categoria: 'Ensaladas', img: U('1624300629298-e9de39c13be5', 600) },
+    { id: 'p5', nombre: 'Sopa Casera del Día', desc: 'Caldo reconfortante preparado en casa.', precio: 250, categoria: 'Caldos', img: U('1652088079703-38f4a8d6b981', 600) },
+    { id: 'p6', nombre: 'Sushi Roll Clásico', desc: 'Rollo tradicional con arroz, alga nori y relleno a elegir.', precio: 480, categoria: 'Sushi', img: U('1579584425555-c3ce17fd4351', 600) },
+    { id: 'p7', nombre: 'Quesadilla', desc: 'Tortilla dorada rellena de queso fundido.', precio: 380, categoria: 'Mexicano', img: U('1719957770167-bb66133ba808', 600) },
+    { id: 'p8', nombre: 'Bacon Cheeseburger', desc: 'Carne jugosa, tocineta crujiente y queso derretido.', precio: 450, categoria: 'Hamburguesas', img: U('1568901346375-23c9450c58cd', 600) },
+    { id: 'p9', nombre: 'Hamburguesa Clásica', desc: 'La receta de siempre, con vegetales frescos.', precio: 350, categoria: 'Hamburguesas', img: U('1550547660-d9450f859349', 600) },
+    { id: 'p10', nombre: 'Churrasco a la Parrilla', desc: 'Corte jugoso asado a la parrilla, término a elegir.', precio: 580, categoria: 'Parrilla', img: U('1601356616077-695728ae17cb', 600) },
+    { id: 'p11', nombre: 'Risotto de Champiñones', desc: 'Arroz cremoso con champiñones y parmesano.', precio: 480, categoria: 'Risottos', img: U('1476124369491-e7addf5db371', 600) },
+    { id: 'p12', nombre: 'Pasta Alfredo', desc: 'Pasta cremosa con salsa alfredo casera.', precio: 420, categoria: 'Pastas', img: U('1579631542720-3a87824fff86', 600) },
+    { id: 'p13', nombre: 'Camarones al Ajillo', desc: 'Camarones frescos salteados en mantequilla de ajo.', precio: 550, categoria: 'Mariscos', img: U('1563379926898-05f4575a45d8', 600) },
+    { id: 'p14', nombre: 'Wrap de Pollo', desc: 'Pollo a la plancha envuelto con vegetales frescos.', precio: 380, categoria: 'Platos Fuertes', img: U('1711488735428-27c6757beb5c', 600) },
+    { id: 'p15', nombre: 'Pizza de la Casa', desc: 'Masa artesanal con ingredientes frescos.', precio: 460, categoria: 'Platos Fuertes', img: U('1597715469889-dd75fe4a1765', 600) },
+    { id: 'p16', nombre: 'Mofongo Relleno de la Casa', desc: 'Plátano verde majado, relleno con tu proteína favorita.', precio: 480, categoria: 'Mofongos', img: U('1513442381178-5cde86b936fc', 600) },
+    { id: 'p17', nombre: 'Pastel de Chocolate', desc: 'Bizcocho húmedo de chocolate con sirope.', precio: 220, categoria: 'Postres', img: U('1607257882338-70f7dd2ae344', 600) },
+    { id: 'p18', nombre: 'Cheesecake', desc: 'Tarta cremosa de queso sobre base de galleta.', precio: 240, categoria: 'Postres', img: U('1642588362129-03eeb0ba63e2', 600) },
+    { id: 'p19', nombre: 'Cerveza Fría', desc: 'La compañera perfecta para cualquier plato.', precio: 150, categoria: 'Bebidas', img: U('1608270586620-248524c67de9', 600) },
+    { id: 'p20', nombre: 'Margarita Clásica', desc: 'Tequila, limón y triple sec, con escarcha de sal.', precio: 280, categoria: 'Bebidas', img: U('1556855810-ac404aa91e85', 600) },
+  ];
+
+  let categoriaActivaMenu = CATEGORIAS_MENU[0];
+  let carrito = [];
+
+  const vmTabsEl = document.getElementById('vmTabs');
+  CATEGORIAS_MENU.forEach((cat) => {
+    const btn = document.createElement('button');
+    btn.className = 'vm-tab-btn' + (cat === categoriaActivaMenu ? ' activo' : '');
+    btn.textContent = cat;
+    btn.onclick = () => cambiarCategoriaMenu(cat);
+    btn.dataset.cat = cat;
+    vmTabsEl.appendChild(btn);
+  });
+
+  function cambiarCategoriaMenu(cat) {
+    if (cat === categoriaActivaMenu) return;
+    categoriaActivaMenu = cat;
+    document.querySelectorAll('.vm-tab-btn').forEach((b) => b.classList.toggle('activo', b.dataset.cat === cat));
+    renderProductosMenu();
+  }
+
+  const vmGridEl = document.getElementById('vmGrid');
+
+  function renderProductosMenu() {
+    vmGridEl.classList.remove('mostrar');
+    setTimeout(() => {
+      const items = PRODUCTOS_MENU.filter((p) => p.categoria === categoriaActivaMenu);
+      if (items.length === 0) {
+        vmGridEl.innerHTML = '<div class="vm-vacio">Próximamente en esta categoría.</div>';
+      } else {
+        vmGridEl.innerHTML = items.map((p) => `
+          <div class="vm-producto-card">
+            <div class="vm-img-wrap"><img src="${p.img}" alt="${p.nombre}"></div>
+            <div class="vm-producto-info">
+              <h3>${p.nombre}</h3>
+              <p>${p.desc}</p>
+              <div class="vm-precio">RD$${p.precio}</div>
+              <div class="vm-acciones">
+                <div class="vm-qty" id="vmqty-${p.id}">
+                  <button onclick="cambiarQtyMenu('${p.id}',-1)">−</button>
+                  <span id="vmqty-val-${p.id}">1</span>
+                  <button onclick="cambiarQtyMenu('${p.id}',1)">+</button>
+                </div>
+                <button class="vm-btn-agregar" id="vmbtn-${p.id}" onclick="agregarCarritoMenu('${p.id}')">Agregar</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+      requestAnimationFrame(() => vmGridEl.classList.add('mostrar'));
+    }, 180);
+  }
+  renderProductosMenu();
+
+  const cantidadesTempMenu = {};
+
+  function cambiarQtyMenu(id, delta) {
+    const actual = cantidadesTempMenu[id] || 1;
+    const nueva = Math.max(1, actual + delta);
+    cantidadesTempMenu[id] = nueva;
+    document.getElementById(`vmqty-val-${id}`).textContent = nueva;
+  }
+
+  function agregarCarritoMenu(id) {
+    const producto = PRODUCTOS_MENU.find((p) => p.id === id);
+    const cantidad = cantidadesTempMenu[id] || 1;
+    const existente = carrito.find((i) => i.id === id);
+    if (existente) existente.cantidad += cantidad;
+    else carrito.push({ id, nombre: producto.nombre, precio: producto.precio, img: producto.img, cantidad });
+
+    cantidadesTempMenu[id] = 1;
+    document.getElementById(`vmqty-val-${id}`).textContent = 1;
+
+    const btn = document.getElementById(`vmbtn-${id}`);
+    const original = btn.textContent;
+    btn.classList.add('agregado');
+    btn.textContent = '✓ Agregado';
+    setTimeout(() => { btn.classList.remove('agregado'); btn.textContent = original; }, 1100);
+
+    renderCarrito();
+    abrirCarrito();
+  }
+
+  function actualizarCantidadCarrito(idx, delta) {
+    carrito[idx].cantidad += delta;
+    if (carrito[idx].cantidad <= 0) carrito.splice(idx, 1);
+    renderCarrito();
+  }
+
+  function eliminarDelCarrito(idx) {
+    carrito.splice(idx, 1);
+    renderCarrito();
+  }
+
+  function totalCarrito() { return carrito.reduce((s, i) => s + i.cantidad * i.precio, 0); }
+  function totalItemsCarrito() { return carrito.reduce((s, i) => s + i.cantidad, 0); }
+
+  function renderCarrito() {
+    const total = totalItemsCarrito();
+    const fab = document.getElementById('fabCart');
+    const badge = document.getElementById('cartBadge');
+    if (total > 0) { fab.classList.add('show'); badge.textContent = total; }
+    else fab.classList.remove('show');
+
+    const body = document.getElementById('cartBody');
+    if (carrito.length === 0) {
+      body.innerHTML = '<div class="cart-empty">🛒<p>Todavía no has agregado ningún plato.</p></div>';
+    } else {
+      body.innerHTML = carrito.map((item, idx) => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.nombre}">
+          <div class="cart-item-info">
+            <h3>${item.nombre}</h3>
+            <div class="price">RD$${(item.precio * item.cantidad).toLocaleString()}</div>
+            <div class="vm-qty">
+              <button onclick="actualizarCantidadCarrito(${idx},-1)">−</button>
+              <span>${item.cantidad}</span>
+              <button onclick="actualizarCantidadCarrito(${idx},1)">+</button>
+            </div>
+          </div>
+          <button class="cart-item-remove" onclick="eliminarDelCarrito(${idx})">🗑</button>
+        </div>
+      `).join('');
+    }
+    document.getElementById('cartTotal').textContent = 'RD$' + totalCarrito().toLocaleString();
+    document.getElementById('cartFooter').style.display = carrito.length ? 'block' : 'none';
+  }
+
+  function abrirCarrito() {
+    document.getElementById('cartOverlay').classList.add('show');
+    document.getElementById('cartDrawer').classList.add('show');
+  }
+  function cerrarCarrito() {
+    document.getElementById('cartOverlay').classList.remove('show');
+    document.getElementById('cartDrawer').classList.remove('show');
+  }
+
+  function enviarPedidoWhatsapp() {
+    if (carrito.length === 0) return;
+    const lineas = carrito.map((i) => `• ${i.cantidad}x ${i.nombre} — RD$${(i.precio * i.cantidad).toLocaleString()}`).join('%0A');
+    const texto = `¡Hola! Quiero hacer el siguiente pedido:%0A%0A${lineas}%0A%0A*Total aproximado: RD$${totalCarrito().toLocaleString()}*`;
+    // Número real de Frisco Snack & Grill, confirmado en su ficha de Google Maps
+    window.open('https://wa.me/18095255300?text=' + texto, '_blank');
+  }
+
+  // ============================================================
+  // Formulario de contacto — arma el mensaje con nombre/teléfono/
+  // mensaje y lo abre en WhatsApp (mismo comportamiento que
+  // Contact.jsx del proyecto React, sin la parte de guardar en
+  // Firestore ya que este es un archivo estático sin backend).
+  // ============================================================
+  document.getElementById('formContacto').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nombre = document.getElementById('ctNombre').value || '(sin nombre)';
+    const telefono = document.getElementById('ctTelefono').value || '(no indicado)';
+    const mensaje = document.getElementById('ctMensaje').value || '(sin mensaje)';
+    const texto = `¡Hola! Soy ${nombre}.%0ATeléfono: ${telefono}%0AMensaje: ${mensaje}`;
+    window.open('https://wa.me/18095255300?text=' + texto, '_blank');
+    e.target.reset();
+  });
+</script>
+
+</body>
+</html>
